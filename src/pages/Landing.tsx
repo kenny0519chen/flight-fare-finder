@@ -79,7 +79,7 @@ export default function LandingPage() {
 
       {/* Hero */}
       <section className="relative">
-        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pb-20 pt-14 sm:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-28">
+        <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center px-4 pb-24 pt-24 text-center sm:pt-32 lg:pb-32">
           <div className="text-white">
             <div className="animate-fade-up">
               <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/15 px-4 py-1.5 text-sm text-white backdrop-blur">
@@ -88,7 +88,7 @@ export default function LandingPage() {
               </div>
             </div>
             <h1
-              className="animate-fade-up font-display text-[2.6rem] font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-[4.25rem]"
+              className="animate-fade-up font-display text-[2.6rem] font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl"
               style={{ animationDelay: "0.1s" }}
             >
               <span className="glow-text">Flight Price Notifier</span>
@@ -100,7 +100,7 @@ export default function LandingPage() {
               設定航線與目標價，機票降價就通知你
             </p>
             <p
-              className="mt-3 max-w-xl animate-fade-up text-lg text-white/85"
+              className="mx-auto mt-3 max-w-xl animate-fade-up text-lg text-white/85"
               style={{ animationDelay: "0.3s" }}
             >
               Set a route and a target price — we email you when the fare drops.
@@ -114,22 +114,6 @@ export default function LandingPage() {
               </Button>
             </div>
           </div>
-
-          {/* Artwork: a chrome whale gliding over the clouds */}
-          <figure
-            className="animate-fade-in mx-auto w-full max-w-md lg:max-w-none"
-            style={{ animationDelay: "0.25s" }}
-          >
-            <div className="rounded-[2.25rem] bg-[linear-gradient(160deg,#ffffff,#c3d0e8_40%,#8c9bbb_55%,#f4f7fc)] p-[3px] shadow-[0_40px_80px_-30px_rgb(22_38_74/0.6)]">
-              <img
-                src="/theme/whale.webp"
-                alt=""
-                width={1000}
-                height={1151}
-                className="block aspect-[1000/1151] w-full rounded-[2.1rem] object-cover"
-              />
-            </div>
-          </figure>
         </div>
       </section>
 
