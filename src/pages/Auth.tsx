@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
+import { CloudFloor } from "@/components/sky-backdrop";
 import { usePageMeta } from "@/hooks/use-page-meta";
 
 type AuthMode = "signin" | "signup";
@@ -65,20 +66,24 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <header className="border-b border-border">
+    <div className="sky-bg relative flex min-h-screen flex-col overflow-x-clip text-foreground">
+      <CloudFloor />
+      <header className="relative border-b border-white/20 bg-[#4d6da7]/35 text-white backdrop-blur-md">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center px-4">
-          <Link to="/" className="flex items-center gap-2 font-semibold">
-            <Plane className="h-5 w-5 text-primary" />
+          <Link
+            to="/"
+            className="flex items-center gap-2 rounded-md font-display text-sm font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            <Plane className="h-5 w-5" />
             Flight Price Notifier
           </Link>
         </div>
       </header>
 
-      <main className="flex flex-1 items-center justify-center px-4 py-16">
+      <main className="relative flex flex-1 items-center justify-center px-4 py-16">
         <div className="w-full max-w-md animate-fade-up">
-          <div className="rounded-3xl border border-border bg-card p-8 card-glow sm:p-10">
-            <h1 className="text-2xl font-bold">
+          <div className="rounded-[2rem] border border-border bg-card p-8 card-glow sm:p-10">
+            <h1 className="font-display text-2xl font-semibold tracking-tight">
               {mode === "signin" ? "Welcome back．登入" : "Create account．註冊"}
             </h1>
             <p className="mt-2 text-sm text-muted-foreground">
@@ -98,7 +103,7 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
                   placeholder="you@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="bg-secondary"
+                  className="h-11 rounded-xl border-white/80 bg-secondary px-4"
                 />
               </div>
               <div className="space-y-2">
@@ -112,16 +117,14 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="bg-secondary"
+                  className="h-11 rounded-xl border-white/80 bg-secondary px-4"
                 />
               </div>
 
               {message && (
                 <p
                   className={
-                    message.kind === "error"
-                      ? "text-sm text-destructive"
-                      : "text-sm text-primary"
+                    message.kind === "error" ? "text-sm text-destructive" : "text-sm text-primary"
                   }
                   role={message.kind === "error" ? "alert" : "status"}
                 >
@@ -141,7 +144,7 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
                 setMessage(null);
                 navigate(mode === "signin" ? "/sign-up" : "/sign-in");
               }}
-              className="mt-6 w-full text-center text-sm text-muted-foreground transition-colors hover:text-primary"
+              className="mt-6 w-full rounded-md text-center text-sm text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               {mode === "signin"
                 ? "No account yet? Create one"

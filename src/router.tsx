@@ -15,6 +15,7 @@ import {
 import { AUTHENTICATED_ROUTE_ID, type AuthenticatedData } from "@/lib/auth-route";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import { supabase } from "@/integrations/supabase/client";
+import { CloudFloor } from "@/components/sky-backdrop";
 import LandingPage from "@/pages/Landing";
 import AuthPage from "@/pages/Auth";
 import DashboardPage from "@/pages/Dashboard";
@@ -32,9 +33,10 @@ function RootLayout() {
 
 function NotFoundPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
+    <div className="sky-bg relative flex min-h-screen items-center justify-center overflow-x-clip px-4">
+      <CloudFloor />
+      <div className="relative max-w-md rounded-[2rem] border border-border bg-card p-10 text-center card-glow">
+        <h1 className="font-display text-7xl font-semibold tracking-tight text-primary">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           The page you're looking for doesn't exist or has been moved.
@@ -42,7 +44,7 @@ function NotFoundPage() {
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="chrome-button inline-flex items-center justify-center rounded-full px-5 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             Go home
           </Link>
@@ -63,8 +65,9 @@ function ErrorPage() {
   if (isRouteErrorResponse(error) && error.status === 404) return <NotFoundPage />;
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
+    <div className="sky-bg relative flex min-h-screen items-center justify-center overflow-x-clip px-4">
+      <CloudFloor />
+      <div className="relative max-w-md rounded-[2rem] border border-border bg-card p-10 text-center card-glow">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
           This page didn't load
         </h1>
@@ -74,13 +77,13 @@ function ErrorPage() {
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => window.location.reload()}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="chrome-button inline-flex items-center justify-center rounded-full px-5 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             Try again
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            className="inline-flex items-center justify-center rounded-full border border-white/70 bg-white/70 px-5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             Go home
           </a>

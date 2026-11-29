@@ -40,40 +40,50 @@
 }
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans TC", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Unbounded", "Noto Sans TC", ui-sans-serif, system-ui, sans-serif;
   --animate-fade-up: fade-up 0.7s ease-out both;
   --animate-fade-in: fade-in 0.9s ease-out both;
   --animate-float: float 7s ease-in-out infinite;
 }
 
 :root {
-  --radius: 0.75rem;
-  /* Near-black with violet tint */
-  --background: oklch(0.13 0.02 285);
-  --foreground: oklch(0.96 0.01 280);
-  --card: oklch(0.17 0.025 285);
-  --card-foreground: oklch(0.96 0.01 280);
-  --popover: oklch(0.17 0.025 285);
-  --popover-foreground: oklch(0.96 0.01 280);
-  /* Violet primary */
-  --primary: oklch(0.62 0.21 285);
-  --primary-foreground: oklch(0.98 0.005 285);
-  --secondary: oklch(0.22 0.03 285);
-  --secondary-foreground: oklch(0.96 0.01 280);
-  --muted: oklch(0.22 0.03 285);
-  --muted-foreground: oklch(0.68 0.03 285);
-  --accent: oklch(0.28 0.06 285);
-  --accent-foreground: oklch(0.98 0.005 285);
-  --destructive: oklch(0.62 0.21 25);
-  --destructive-foreground: oklch(0.98 0.005 285);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.62 0.21 285);
-  --chart-1: oklch(0.62 0.21 285);
-  --chart-2: oklch(0.7 0.15 200);
-  --chart-3: oklch(0.77 0.15 70);
-  --chart-4: oklch(0.63 0.25 310);
-  --chart-5: oklch(0.65 0.24 16);
+  --radius: 0.875rem;
+  /* "Above the clouds" — light sky theme drawn from the chrome-whale artwork */
+  --background: #dce6f3; /* horizon haze */
+  --foreground: #16264a; /* deep navy ink */
+  --card: rgb(255 255 255 / 58%); /* frosted glass over the sky */
+  --card-foreground: #16264a;
+  --popover: #f5f8fd;
+  --popover-foreground: #16264a;
+  --primary: #2c4b88; /* high-altitude blue */
+  --primary-foreground: #ffffff;
+  --secondary: rgb(255 255 255 / 78%);
+  --secondary-foreground: #16264a;
+  --muted: #e6edf7;
+  --muted-foreground: #45577c;
+  --accent: #eaf0f9;
+  --accent-foreground: #16264a;
+  --destructive: #b4233a;
+  --destructive-foreground: #ffffff;
+  --border: rgb(255 255 255 / 70%);
+  --input: rgb(22 38 74 / 18%);
+  --ring: #2c4b88;
+  --chart-1: #2c4b88;
+  --chart-2: #6f8fc4;
+  --chart-3: #a8c3e6;
+  --chart-4: #c9b49a;
+  --chart-5: #8c9bbb;
+
+  /* Palette pulled from the image */
+  --sky-zenith: #4d6da7;
+  --sky-mid: #84a3d3;
+  --sky-haze: #afc7e8;
+  --cloud: #eee8e6;
+  --chrome-hi: #ffffff;
+  --chrome-mid: #dce4f2;
+  --chrome-low: #a9b9d8;
+  --chrome-ink: #16264a;
 }
 
 @layer base {
@@ -85,6 +95,26 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--chrome-ink);
+    color: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -132,20 +162,93 @@
   transform: translateY(0);
 }
 
+/* Liquid-chrome lettering, like the whale's mirrored skin */
 @utility glow-text {
   background: linear-gradient(
-    135deg,
-    oklch(0.82 0.12 285),
-    oklch(0.62 0.21 285),
-    oklch(0.7 0.18 310)
+    176deg,
+    #ffffff 0%,
+    #eef3fb 30%,
+    #9fb2d6 47%,
+    #f8fafe 55%,
+    #c7d4ec 76%,
+    #ffffff 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  filter: drop-shadow(0 2px 14px rgb(22 38 74 / 35%));
 }
 
+/* Frosted glass panel with a specular top edge */
 @utility card-glow {
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
   box-shadow:
-    0 0 0 1px oklch(1 0 0 / 6%),
-    0 8px 40px -12px oklch(0.62 0.21 285 / 25%);
+    inset 0 1px 0 rgb(255 255 255 / 95%),
+    inset 0 -1px 0 rgb(22 38 74 / 6%),
+    0 24px 60px -24px rgb(22 38 74 / 45%);
+}
+
+/* The sky: deep zenith blue fading to haze, with sun glare top-right */
+@utility sky-bg {
+  background-color: var(--sky-mid);
+  background-image:
+    radial-gradient(60rem 36rem at 88% -8%, rgb(255 255 255 / 30%), transparent 60%),
+    linear-gradient(
+      180deg,
+      var(--sky-zenith) 0%,
+      #5e7fb8 22%,
+      var(--sky-mid) 45%,
+      var(--sky-haze) 65%,
+      #d9e3f1 82%,
+      var(--cloud) 100%
+    );
+}
+
+/* The sea of clouds anchored to the bottom of a page */
+@utility cloud-floor {
+  background: url("/theme/clouds.webp") center top / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 42%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 42%);
+}
+
+/* Polished silver button */
+@utility chrome-button {
+  color: var(--chrome-ink);
+  font-weight: 600;
+  background: linear-gradient(
+    180deg,
+    var(--chrome-hi) 0%,
+    var(--chrome-mid) 46%,
+    var(--chrome-low) 54%,
+    #eef3fb 100%
+  );
+  border: 1px solid rgb(255 255 255 / 90%);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 rgb(22 38 74 / 22%),
+    0 8px 22px -8px rgb(22 38 74 / 55%);
+  transition:
+    filter 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+  &:hover {
+    filter: brightness(1.06);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      inset 0 -1px 0 rgb(22 38 74 / 22%),
+      0 12px 28px -8px rgb(22 38 74 / 60%);
+  }
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+/* Small chrome medallion for icons */
+@utility chrome-chip {
+  background: linear-gradient(160deg, #ffffff 0%, #dfe7f4 45%, #b3c3e0 60%, #f3f6fc 100%);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 rgb(22 38 74 / 18%),
+    0 6px 16px -8px rgb(22 38 74 / 50%);
 }
