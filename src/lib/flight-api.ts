@@ -5,7 +5,7 @@ const API_BASE = (
   import.meta.env["VITE_FLIGHT_API_URL"] || "https://nqmkopu2mc.execute-api.us-east-1.amazonaws.com"
 ).replace(/\/+$/, "");
 
-export type PlanName = "tokyo" | "seoul";
+export type PlanName = "tokyo" | "seoul" | "london";
 
 export type Subscription = {
   email: string;
@@ -30,6 +30,7 @@ export type Plan = {
 export const PLANS: Plan[] = [
   { name: "tokyo", label: "台北 ✈ 東京", route: "TPE-TYO", hintTwd: 9325 },
   { name: "seoul", label: "台北 ✈ 首爾", route: "TPE-SEL", hintTwd: 5989 },
+  { name: "london", label: "台北 ✈ 倫敦", route: "TPE-LON", hintTwd: 24151 },
 ];
 
 async function readJson(res: Response) {
